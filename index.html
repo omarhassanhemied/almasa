@@ -13,22 +13,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-<!-- Google Ads tag + conversion tracking: fill the 3 values below -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18055940998"></script>
 <script>
-var AW_ID='AW-18055940998';            // Conversion ID
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18055940998');
+</script>
+<script>
+// Conversion labels: fill after creating the conversion actions in Google Ads
+var AW_ID='AW-18055940998';
 var LBL_CALL='XXXXXXXXXXXXXXXXXXX';  // Call click label
 var LBL_WA='XXXXXXXXXXXXXXXXXXX';    // WhatsApp click / form label
-if(AW_ID.indexOf('X')<0){
-  var g=document.createElement('script');g.async=true;
-  g.src='https://www.googletagmanager.com/gtag/js?id='+AW_ID;
-  document.head.appendChild(g);
-}
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-if(AW_ID.indexOf('X')<0){gtag('config',AW_ID);}
 function trackConv(label){
-  if(AW_ID.indexOf('X')>=0||label.indexOf('X')>=0)return;
+  if(label.indexOf('X')>=0)return;
   gtag('event','conversion',{'send_to':AW_ID+'/'+label});
 }
 document.addEventListener('click',function(e){
