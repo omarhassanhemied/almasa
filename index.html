@@ -13,7 +13,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
-<!-- ضع هنا كود TikTok Pixel / Google Tag (gtag) الخاص بالعميل عند توفره -->
+<!-- Google Ads tag + conversion tracking: fill the 3 values below -->
+<script>
+var AW_ID='AW-18055940998';            // Conversion ID
+var LBL_CALL='XXXXXXXXXXXXXXXXXXX';  // Call click label
+var LBL_WA='XXXXXXXXXXXXXXXXXXX';    // WhatsApp click / form label
+if(AW_ID.indexOf('X')<0){
+  var g=document.createElement('script');g.async=true;
+  g.src='https://www.googletagmanager.com/gtag/js?id='+AW_ID;
+  document.head.appendChild(g);
+}
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+if(AW_ID.indexOf('X')<0){gtag('config',AW_ID);}
+function trackConv(label){
+  if(AW_ID.indexOf('X')>=0||label.indexOf('X')>=0)return;
+  gtag('event','conversion',{'send_to':AW_ID+'/'+label});
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a');
+  if(!a)return;
+  var h=a.getAttribute('href')||'';
+  if(h.indexOf('tel:')===0)trackConv(LBL_CALL);
+  else if(h.indexOf('wa.me')>-1)trackConv(LBL_WA);
+});
+</script>
 
 <style>
 :root{
@@ -319,6 +344,7 @@ document.getElementById('f').addEventListener('submit',function(e){
         '%0Aالمدينة: '+encodeURIComponent(c.value)+
         '%0Aالخدمة: '+encodeURIComponent(s.value)+
         (m.value?'%0Aالتفاصيل: '+encodeURIComponent(m.value):'');
+  trackConv(LBL_WA);
   window.open('https://wa.me/966572734119?text='+t,'_blank');
 });
 </script>
